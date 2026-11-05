@@ -5278,7 +5278,92 @@ aspect-ratio: 16 / 9 !important;
         });
 
     </script>
-    
+
+        <!-- 🎯 THUMBNAIL-ONLY MODE SCRIPT (Removes All Banner Data & Text Automatically) -->
+    <script>
+        (function makeThumbnailOnly() {
+            // 1. PortfolioData se saare Banner projects hata kar sirf Thumbnail rakhna
+            if (typeof PortfolioData !== 'undefined') {
+                for (let i = PortfolioData.length - 1; i >= 0; i--) {
+                    if (PortfolioData[i].subcategory !== 'Thumbnail Design') {
+                        PortfolioData.splice(i, 1);
+                    }
+                }
+            }
+
+            // 2. Portfolio Filter aur Enquiry Form Dropdown se 'Banner Design' hatana
+            if (typeof Subcategories !== 'undefined' && Subcategories['YouTube']) {
+                Subcategories['YouTube'] = ['Thumbnail Design'];
+            }
+            if (typeof subServicesData !== 'undefined' && subServicesData['youtube']) {
+                subServicesData['youtube'] = ['Thumbnail Design'];
+            }
+
+            // 3. Services aur FAQs ke data se Banner word hatana
+            if (typeof AppData !== 'undefined') {
+                if (AppData.services && AppData.services[0]) {
+                    AppData.services[0].title = 'YouTube Thumbnails';
+                    AppData.services[0].desc = 'High-CTR YouTube thumbnails designed to boost your clicks and views.';
+                }
+                if (AppData.faqs) {
+                    AppData.faqs.forEach(faq => {
+                        faq.a = faq.a
+                            .replace(/Full channel banners may take 1-2 days depending on the detail and complexity\./gi, '')
+                            .replace(/or banner/gi, '')
+                            .trim();
+                    });
+                }
+            }
+
+            // 4. Page load hote hi HTML texts aur Portfolio Grid ko update karna
+            window.addEventListener('DOMContentLoaded', () => {
+                // Hero description update
+                const heroDesc = document.querySelector('.hero-description');
+                if (heroDesc) {
+                    heroDesc.textContent = 'I specialize in crafting high-CTR YouTube thumbnails. My goal is simple: to help creators stand out, get more clicks, and grow their audience with professional thumbnail designs.';
+                }
+
+                // Portfolio subtitle update
+                const portSub = document.querySelector('#portfolio .section-subtitle');
+                if (portSub) {
+                    portSub.textContent = "A showcase of high-performing YouTube thumbnails I've designed for creators.";
+                }
+
+                // Pricing subtitle update
+                const priceSub = document.querySelector('#pricing .section-subtitle');
+                if (priceSub) {
+                    priceSub.textContent = 'Simple, transparent pricing for high-CTR YouTube thumbnails.';
+                }
+
+                // Footer text update
+                const footerText = document.querySelector('.footer-brand-area p');
+                if (footerText) {
+                    footerText.textContent = 'High-CTR thumbnails designed to make your YouTube videos impossible to ignore.';
+                }
+
+                // Enquiry Modal default service text update
+                const serviceText = document.getElementById('serviceSelectText');
+                if (serviceText) {
+                    serviceText.textContent = 'YouTube Thumbnails';
+                }
+
+                // 'All' tab par bhi saare 15 Thumbnails load karne ka fix
+                const fixAllTab = () => {
+                    if (typeof PortfolioState !== 'undefined' && PortfolioState.category === 'All' && PortfolioState.search.trim() === '') {
+                        PortfolioState.filteredItems = [...PortfolioData];
+                        if (typeof renderGrid === 'function') renderGrid();
+                    }
+                };
+                fixAllTab();
+
+                const filterContainer = document.getElementById('portfolioFilters');
+                if (filterContainer) {
+                    filterContainer.addEventListener('click', () => setTimeout(fixAllTab, 10));
+                }
+            });
+        })();
+    </script>
+
     
     
 </body>
